@@ -1,6 +1,4 @@
 \documentclass[conference]{IEEEtran}
-% Needed so that \thanks can be used in \author for the funding footnote.
-\IEEEoverridecommandlockouts
 % English submission version. Compile with XeLaTeX (see build.sh).
 % IEEE requires Times; under XeLaTeX, IEEEtran's Times fallback must be
 % replaced explicitly or the body would silently render in Latin Modern.
@@ -9,7 +7,10 @@
 \setsansfont{Arial}
 \setmonofont{Courier New}
 
-\usepackage{cite}
+\usepackage[super]{cite}
+\makeatletter
+\renewcommand\@citess[1]{\textsuperscript{[#1]}}
+\makeatother
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -17,6 +18,8 @@
 \usepackage{textcomp}
 \usepackage{xcolor}
 \usepackage{url}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{Table}
 
 \graphicspath{{../../figures/generated/}}
 
@@ -69,11 +72,6 @@ Navigation: Edge Features, Safety Filtering, and Density Limits}
 \authaff{static@zut.edu.cn} & \authaff{hupengming@zut.edu.cn} &
 \authaff{lisimeng@ltzy.edu.cn}
 \end{tabular}%
-\thanks{This work was supported by the Science and Technology Research
-Project of Henan Province (grant no.~262102211055) and the Key Scientific
-Research Project of Colleges and Universities in Henan Province (grant
-no.~27AQ520018).}
-\thanks{\textsuperscript{*}Corresponding author: Jingchao Wang.}
 }
 
 \maketitle
@@ -117,7 +115,9 @@ Graph neural networks (GNNs) represent these relationships through robot
 nodes and communication edges. Message passing aggregates neighbor
 information, and parameter sharing allows the same policy to process
 different team sizes. Rebuilding edges from current positions updates the
-interaction structure as the robots move.
+interaction structure as the robots move. Scalable learned communication
+policies provide a complementary way to coordinate such local interactions
+under changing neighborhoods~\cite{serragomez2023communication}.
 
 We examine how local graph communication affects goal-reaching success
 relative to a policy using only its own node features. We also evaluate how
@@ -143,10 +143,10 @@ Our contributions are:
 
 \subsection{Classical and Rule-Based Planning}
 A* uses heuristic search to find paths on a discretized map
-\cite{hart1968}. In multi-robot settings, independently planned paths still
+\cite{yang2023pathreview}. In multi-robot settings, independently planned paths still
 require coordination to avoid conflicts. Velocity-obstacle methods identify
 velocities that would lead to collisions under predicted relative motion
-\cite{fiorini1998}. Their geometric formulation supports local collision
+\cite{vesentini2024velocity}. Their geometric formulation supports local collision
 avoidance, with performance depending on the prediction horizon and the
 assumptions about neighboring agents' motion.
 
@@ -223,7 +223,7 @@ requires no physical collision during the episode.
 \section{Method}
 
 \subsection{System Overview}
-Fig.~\ref{fig:arch} shows the inference loop for the edge-feature GNN.
+Figure~\ref{fig:arch} shows the inference loop for the edge-feature GNN.
 Robot observations form node features and a radius graph. A node encoder
 and a shared mean-edge encoder supply three message-passing layers, each
 performing aggregation and node update. The shared head predicts velocity;
@@ -368,7 +368,7 @@ size 128.
 \label{sec:results}
 
 \subsection{Main Comparison}
-Table~\ref{tab:main} and Fig.~\ref{fig:baselines} summarize the 600-episode main comparison. A* attains
+Table~\ref{tab:main} and Figure~\ref{fig:baselines} summarize the 600-episode main comparison. A* attains
 a task success rate of 1.000 at each team size. RVO-style achieves
 0.975--1.000 success and the shortest paths, while its mean control time
 increases from 7.8~ms at 5 robots to 87.4~ms at 20 robots, approximately an
@@ -450,7 +450,7 @@ and team sizes in the 600-episode main evaluation.}
 
 \subsection{Graph Structure Ablation}
 The graph ablation compares local, global, and edge-free connectivity
-(Fig.~\ref{fig:ablations}a). At 10 robots, the local graph reaches 0.725
+(Figure~\ref{fig:ablations}a). At 10 robots, the local graph reaches 0.725
 success compared with 0.425 for the edge-free policy of the same capacity,
 an increase of 30 percentage points. At 5 and 20 robots, the corresponding
 increases are 12.5 and 27.5 percentage points. Fully connecting the graph
@@ -461,7 +461,7 @@ graph variants.
 
 \subsection{Safety Filter Ablation}
 The safety-filter ablation compares raw and corrected GNN actions over 60
-episodes (Fig.~\ref{fig:ablations}b). At 10 robots, filtering reduces mean
+episodes (Figure~\ref{fig:ablations}b). At 10 robots, filtering reduces mean
 safety-violation events from 4.900 to 0.200 and increases mean minimum
 separation from 0.069~m to 0.794~m, while goal success decreases from 1.000
 to 0.900. At 20 robots, violation events decrease from 27.500 to 6.900 and
@@ -501,7 +501,7 @@ ranges from about 0.8 to 1.5~ms across the tested settings, and physical collisi
 eliminated by global connectivity.
 
 \subsection{Multi-Scale Stress Test}
-Figs.~\ref{fig:scaling} and~\ref{fig:mapstraj} show scaling trends, map-specific success, and trajectories. Table~\ref{tab:multiscale} reports the 1800-episode safety-filtered test
+Figures~\ref{fig:scaling} and~\ref{fig:mapstraj} show scaling trends, map-specific success, and trajectories. Table~\ref{tab:multiscale} reports the 1800-episode safety-filtered test
 using 30 unseen seeds per configuration. At 5 and 10 robots, GNN strict
 collision-free success is 0.967 and 0.958, respectively, with no recorded
 physical collisions. The graph transformer achieves 0.983 and 1.000 under
@@ -611,6 +611,13 @@ implementations, cross-map generalization, and physical-robot experiments.
 
 The code, configuration files, and experiment records supporting this study
 are available from the corresponding author on reasonable request.
+
+\section*{Acknowledgment}
+
+This work was supported by the Science and Technology Research
+Project of Henan Province (grant no.~262102211055) and the Key Scientific
+Research Project of Colleges and Universities in Henan Province (grant
+no.~27AQ520018).
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

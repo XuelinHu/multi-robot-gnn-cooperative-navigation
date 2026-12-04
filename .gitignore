@@ -11,6 +11,12 @@ paper/ieee-manuscript/*.aux
 paper/ieee-manuscript/*.log
 paper/ieee-manuscript/*.out
 paper/ieee-manuscript/*.blg
+paper/ieee-manuscript/*.bbl
+paper/ieee-manuscript/*.fdb_latexmk
+paper/ieee-manuscript/*.fls
+paper/ieee-manuscript/*.xdv
+paper/IEEE_AIHCIR-2026-RegistrationFiles/
+reports/Dynamic Graph Neural Policies for Multi-Robot Cooperative Navigation - Edge Features, Safety Filtering, and Density Limits.pdf
 paper/ieee-manuscript/*.synctex.gz
 # The extracted IEEE template in paper/IEEE-conference-template-062824/ is
 # committed; the source archive is not, to avoid duplicating ~1 MB.

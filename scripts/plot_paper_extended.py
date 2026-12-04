@@ -29,8 +29,8 @@ def configure():
     })
 
 
-def save(fig, name):
-    fig.tight_layout()
+def save(fig, name, *, rect=None):
+    fig.tight_layout(rect=rect)
     fig.savefig(OUT / f"{name}.png", dpi=320, bbox_inches="tight")
     fig.savefig(OUT / f"{name}.pdf", bbox_inches="tight")
     plt.close(fig)
@@ -66,8 +66,9 @@ def main():
         ax.set_xticks([5, 10, 20, 30, 40])
         ax.grid(axis="y", linewidth=0.45, color="#d9d9d9")
     axes[0].set_ylim(-0.03, 1.05)
-    axes[0].legend(loc="lower left", frameon=False)
-    save(fig, "multiscale_safety_scaling")
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center",
+               ncol=3, frameon=False, fontsize=10, columnspacing=1.4)
+    save(fig, "multiscale_safety_scaling", rect=(0, 0.14, 1, 1))
 
     # (b) Map-wise heatmap-like matrix with one cell per method and scale.
     pivot = df.pivot_table(index=["layout", "method_label"], columns="robots",

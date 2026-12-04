@@ -11,7 +11,10 @@
 \setCJKsansfont{SimHei}
 \setCJKmonofont{FangSong}
 
-\usepackage{cite}
+\usepackage[super]{cite}
+\makeatletter
+\renewcommand\@citess[1]{\textsuperscript{[#1]}}
+\makeatother
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -70,7 +73,7 @@
 
 多机器人协同导航要求机器人在共享空间中到达指定目标，并避免与其他机器人及静态障碍物发生碰撞。随着机器人数量增加，联合规划的计算开销增大，局部运动协调也更为困难。邻居进出感知范围还会改变机器人之间的交互关系。集中式搜索需要处理联合状态空间，而独立策略未显式建模机器人之间的关系。
 
-图神经网络（GNN）通过机器人节点与通信边表示交互关系。消息传递用于聚合邻居信息，参数共享使同一策略能够处理不同规模的机器人群体。根据当前位置重建边，可随机器人运动更新交互结构。
+图神经网络（GNN）通过机器人节点与通信边表示交互关系。消息传递用于聚合邻居信息，参数共享使同一策略能够处理不同规模的机器人群体。根据当前位置重建边，可随机器人运动更新交互结构。可扩展的学习式通信策略也可用于协调动态邻域中的局部交互~\cite{serragomez2023communication}。
 
 本文研究局部图通信相对仅使用自身节点特征的策略对目标到达率的影响，并评估通信半径与安全过滤对碰撞风险和控制时间的作用。各方法采用相同的观测、动作限制与终止规则。
 
@@ -84,7 +87,7 @@
 \section{相关工作}
 
 \subsection{经典与规则方法}
-A* 通过启发式搜索在离散地图上规划路径\cite{hart1968}。多机器人场景中，独立规划的路径仍需协调以避免冲突。速度障碍类方法根据预测的相对运动识别可能导致碰撞的速度\cite{fiorini1998}。这类方法以几何关系实现局部避碰，其效果受预测时间窗和邻居运动假设的影响。
+A* 通过启发式搜索在离散地图上规划路径\cite{yang2023pathreview}。多机器人场景中，独立规划的路径仍需协调以避免冲突。速度障碍类方法根据预测的相对运动识别可能导致碰撞的速度\cite{vesentini2024velocity}。这类方法以几何关系实现局部避碰，其效果受预测时间窗和邻居运动假设的影响。
 
 \subsection{学习型多机器人避碰}
 去中心化深度强化学习将局部观测映射为运动指令，减少对联合规划的依赖\cite{long2018orcamarl, thumiger2022uav}。课程学习逐步增加受限通道的难度\cite{komol2025curriculum}；物理先验用于引导策略学习\cite{feng2024physics}；半监督方法降低标注需求\cite{parooei2023semisupervised}。相关研究还在船舶导航中考虑了通信与编队约束\cite{niu2023ship, wang2025ships}。
